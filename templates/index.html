@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>사진 자동 보정</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>사진 자동 보정</h1>
+      <p>사진을 업로드하면 밝기·대비·색상·선명도를 자동으로 보정해 드립니다.</p>
+    </header>
+
+    <main class="main">
+      <!-- Upload zone -->
+      <section id="upload-section" class="upload-section">
+        <div
+          id="drop-zone"
+          class="drop-zone"
+          role="button"
+          tabindex="0"
+          aria-label="사진 업로드 영역"
+        >
+          <div class="drop-zone__icon">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="64" height="64" rx="16" fill="#EEF2FF"/>
+              <path d="M32 14v24M22 24l10-10 10 10" stroke="#6366F1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M16 46h32" stroke="#6366F1" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <p class="drop-zone__primary">여기에 사진을 드래그하거나</p>
+          <label class="btn btn--primary" for="file-input">
+            파일 선택
+          </label>
+          <input
+            id="file-input"
+            type="file"
+            accept="image/jpeg,image/png,image/webp,image/bmp,image/tiff"
+            class="visually-hidden"
+          />
+          <p class="drop-zone__hint">JPG · PNG · WEBP · BMP · TIFF · 최대 16MB</p>
+        </div>
+      </section>
+
+      <!-- Processing indicator -->
+      <section id="processing-section" class="processing-section hidden">
+        <div class="spinner"></div>
+        <p>보정 중입니다…</p>
+      </section>
+
+      <!-- Error message -->
+      <div id="error-banner" class="error-banner hidden" role="alert"></div>
+
+      <!-- Result -->
+      <section id="result-section" class="result-section hidden">
+        <div class="result-header">
+          <h2>보정 결과</h2>
+          <div class="result-actions">
+            <button id="download-btn" class="btn btn--success">다운로드</button>
+            <button id="reset-btn" class="btn btn--outline">다른 사진 보정</button>
+          </div>
+        </div>
+
+        <!-- Slider comparison -->
+        <div class="comparison-wrapper">
+          <div id="comparison" class="comparison">
+            <div class="comparison__after">
+              <img id="img-after" src="" alt="보정 후" draggable="false" />
+            </div>
+            <div class="comparison__before" id="before-panel">
+              <img id="img-before" src="" alt="보정 전" draggable="false" />
+            </div>
+            <div class="comparison__divider" id="divider">
+              <div class="comparison__handle">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M8 5l-5 7 5 7M16 5l5 7-5 7" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+            <span class="comparison__label comparison__label--before">보정 전</span>
+            <span class="comparison__label comparison__label--after">보정 후</span>
+          </div>
+        </div>
+
+        <p id="img-size" class="img-size"></p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>모든 처리는 서버에서 이루어지며 업로드된 사진은 저장되지 않습니다.</p>
+    </footer>
+  </div>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>
